@@ -29,6 +29,8 @@ def ub_3_cdf(x: np.ndarray, alpha: float, beta: float, s: float):
     output = np.zeros_like(x)
 
     mask = (x > 0.0) & (x < 1.0)
+    output[x >= 1.0] = 1.0
+    output[x <= 0.0] = 1e-4
     x_mask = x[mask]
 
     neg_log = -np.log(x_mask)
