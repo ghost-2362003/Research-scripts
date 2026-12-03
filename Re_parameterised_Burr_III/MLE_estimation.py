@@ -73,11 +73,11 @@ def evaluate_fit(x: np.ndarray, mle: np.ndarray, nll_func) -> dict[str, float]:
     ks_res = stats.kstest(x, lambda vals: ub_3_cdf(vals, alpha_hat, beta_hat, s_hat))
 
     return {
-        "max_log_likelihood": max_ll,
-        "nll": nll,
-        "aic": aic,
-        "ks_stat_D": float(ks_res.statistic),
-        "ks_pvalue": float(ks_res.pvalue),
+        "max_log_likelihood": round(max_ll, 4),
+        "nll": round(nll, 4),
+        "aic": round(aic, 4),
+        "ks_stat_D": round(float(ks_res.statistic), 4),
+        "ks_pvalue": round(float(ks_res.pvalue), 4),
     }
 
 
