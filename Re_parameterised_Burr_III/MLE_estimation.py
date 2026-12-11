@@ -27,11 +27,12 @@ def nll_sim(params: np.ndarray, x: np.ndarray) -> float:
 
     n = len(x)
     ln = lambda t: np.log(t)
-    t = (-ln(x) / s) ** (-alpha)
+    t = -alpha * (ln(-ln(x)) - ln(s))
+    log1p_t = np.logaddexp(0.0, t)
     ll = (
         n * (ln(alpha) + ln(beta) + alpha * ln(s))
         - np.sum(ln(x))
-        - (beta + 1.0) * np.sum(np.log1p(t))
+        - (beta + 1.0) * np.sum(log1p_t)
         - (alpha + 1.0) * np.sum(ln(-ln(x)))
     )
     return float(-ll)
@@ -44,19 +45,22 @@ def score_equations(params: np.ndarray, x: np.ndarray) -> np.ndarray:
 
     n = len(x)
     ln = lambda t: np.log(t)
-    expo_term = (-ln(x) / s) ** (-alpha)
-    frac = expo_term / (expo_term + 1)
+    t = -alpha * (ln(-ln(x)) - ln(s))
+    log1p_t = np.logaddexp(0.0, t)
+
+    log_frac = np.clip(t - log1p_t, -700.0, 0.0)
+    frac = np.exp(log_frac)
 
     d_alpha = (
-        n / alpha
+        (n / alpha)
         + n * ln(s)
         - np.sum(ln(-ln(x)))
         + (beta + 1) * np.sum(frac * ln(-ln(x) / s))
     )
 
-    d_beta = n / beta - np.sum(ln(1 + expo_term))
+    d_beta = (n / beta) - np.sum(log1p_t)
 
-    d_s = n * alpha / s - (alpha * (beta + 1) / s) * np.sum(frac)
+    d_s = n * alpha / s - (alpha * (beta + 1.0) / s) * np.sum(frac)
 
     return np.array([d_alpha, d_beta, d_s], dtype=float)
 
@@ -64,20 +68,31 @@ def score_equations(params: np.ndarray, x: np.ndarray) -> np.ndarray:
 def evaluate_fit(x: np.ndarray, mle: np.ndarray, nll_func) -> dict[str, float]:
     """Compute maximized log-likelihood, AIC, and KS goodness-of-fit metrics."""
 
+    n = len(x)
     nll = float(nll_func(mle, x))
     max_ll = -nll
     k = len(mle)
     aic = -2 * max_ll + 2.0 * k
+    bic = -2 * max_ll + k * np.log(n)
 
     alpha_hat, beta_hat, s_hat = mle
     ks_res = stats.kstest(x, lambda vals: ub_3_cdf(vals, alpha_hat, beta_hat, s_hat))
 
+    u_sorted = np.sort(
+        np.clip(ub_3_cdf(x, alpha_hat, beta_hat, s_hat), 1e-15, 1.0 - 1e-15)
+    )
+    idx = np.arange(1, n + 1, dtype=np.float64)
+    ad_stat = -n - (1.0 / n) * np.sum(
+        (2.0 * idx - 1.0) * (np.log(u_sorted) + np.log(1.0 - u_sorted[::-1]))
+    )
+
     return {
         "max_log_likelihood": round(max_ll, 4),
-        "nll": round(nll, 4),
-        "aic": round(aic, 4),
-        "ks_stat_D": round(float(ks_res.statistic), 4),
-        "ks_pvalue": round(float(ks_res.pvalue), 4),
+        "AIC": round(aic, 4),
+        "BIC": round(bic, 4),
+        "KS_stat_D": round(float(ks_res.statistic), 4),
+        "KS_pvalue": round(float(ks_res.pvalue), 4),
+        "AD_stat_A2": round(float(ad_stat), 4),
     }
 
 
