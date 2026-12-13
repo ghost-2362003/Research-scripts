@@ -1,6 +1,11 @@
+"""
+NETUB-3 is the one with 3 parameters (alpha, beta, s)
+_mg_ub3 is the one from modi gill's paper with 2 parameters (alpha, beta)
+"""
+
 from MLE_estimation import nll_sim
 from multi_start_MLE_estimation import fit_mle_multistart
-from compare_kum_beta_netub3_perf import ad_statistic, print_model_row
+from compare_kum_beta_netub3_perf import print_model_row
 import numpy as np
 from scipy import optimize, stats
 from shape_simulation import ub_3_cdf
