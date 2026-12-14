@@ -96,12 +96,12 @@ def fit_mg_ub3_mle(x: np.ndarray) -> tuple[np.ndarray, float, float, callable]:
 
 def main() -> None:
     # Water Capacity scaled dataset
-    x_raw = np.loadtxt("datasets/Water_Capacity_scaled.csv", skiprows=1)
-    x = np.asarray(x_raw, dtype=np.float64)
-    x = x[np.isfinite(x)]
-    x = x[(x > 0.0) & (x < 1.0)]
+    # x_raw = np.loadtxt("datasets/Water_Capacity_scaled.csv", skiprows=1)
+    # x = np.asarray(x_raw, dtype=np.float64)
+    # x = x[np.isfinite(x)]
+    # x = x[(x > 0.0) & (x < 1.0)]
 
-    """ x = np.array(  ## susquehanna river dataset (Modi Gill paper)
+    """x = np.array(  ## susquehanna river dataset (Modi Gill paper)
         [
             0.654,
             0.613,
@@ -126,6 +126,32 @@ def main() -> None:
         ],
         dtype=np.float64,
     )"""
+
+    x = np.array(  # bury[3] dataset (Modi Gill's paper)
+        [
+            0.461,
+            0.432,
+            0.237,
+            0.113,
+            0.526,
+            0.278,
+            0.275,
+            0.309,
+            0.670,
+            0.428,
+            0.556,
+            0.402,
+            0.472,
+            0.226,
+            0.632,
+            0.533,
+            0.309,
+            0.417,
+            0.495,
+            0.241,
+        ],
+        dtype=np.float64,
+    )
 
     starts_3p = [
         np.array([1.0, 1.0, 1.0]),
