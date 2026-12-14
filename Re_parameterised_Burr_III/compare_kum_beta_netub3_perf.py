@@ -160,6 +160,32 @@ def main() -> None:
         ],
         dtype=np.float64,
     )"""
+
+    """x = np.array(  # bury[3] dataset (Modi Gill's paper)
+        [
+            0.461,
+            0.432,
+            0.237,
+            0.113,
+            0.526,
+            0.278,
+            0.275,
+            0.309,
+            0.670,
+            0.428,
+            0.556,
+            0.402,
+            0.472,
+            0.226,
+            0.632,
+            0.533,
+            0.309,
+            0.417,
+            0.495,
+            0.241,
+        ],
+        dtype=np.float64,
+    )"""
     if len(x) == 0:
         raise ValueError("No valid data points in (0, 1).")
 
