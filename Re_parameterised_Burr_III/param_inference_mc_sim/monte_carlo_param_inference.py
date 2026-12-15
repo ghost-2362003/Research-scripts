@@ -1,0 +1,112 @@
+import sys
+from pathlib import Path
+
+# Add the parent folder (the one containing 'Re_parameterised_Burr_III') to Python's path
+root_dir = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(root_dir))
+
+import time
+from scipy import optimize
+import numpy as np
+from MLE_estimation import nll_sim, score_equations
+
+
+def ub3_exp_rvs(
+    n: int, alpha: float, beta: float, s: float, rng: np.random.Generator
+) -> np.ndarray:
+    """Simulate n draws from UB-III(alpha, beta, s) via inverse CDF in log-space."""
+    u = rng.uniform(1e-12, 1.0 - 1e-12, size=n)
+    z = -np.log1p(-u) / beta
+    ln_w = np.where(z > 50.0, z, np.log(np.expm1(np.minimum(z, 709.0))))
+    ln_w_safe = np.maximum(ln_w, -745.0)
+    ln_inner = -(1.0 / alpha) * ln_w_safe
+    neg_arg = np.clip(-np.exp(np.log(s) + ln_inner), -745.0, 0.0)
+    return np.exp(neg_arg)
+
+
+def fit_ub3_mle(
+    x: np.ndarray, initial_guesses: list[np.ndarray], bounds: list[tuple[float, float]]
+) -> np.ndarray:
+    """Multi-start L-BFGS-B + score root refinement for UB-III(alpha, beta, s)."""
+    best_nll = np.inf
+    best_hat = initial_guesses[0].copy()
+
+    for p0 in initial_guesses:
+        opt_min = optimize.minimize(
+            nll_sim, p0, args=(x,), method="L-BFGS-B", bounds=bounds
+        )
+        cand = opt_min.x
+
+        # Refine with analytical score equations if interior
+        if np.all(cand > 1e-4):
+            opt_root = optimize.root(score_equations, cand, args=(x,), method="hybr")
+            if (
+                opt_root.success
+                and np.all(np.isfinite(opt_root.x))
+                and np.all(opt_root.x > 1e-6)
+                and np.all(opt_root.x < bounds[0][1])
+            ):
+                root_nll = nll_sim(opt_root.x, x)
+                if root_nll <= nll_sim(cand, x):
+                    cand = opt_root.x
+
+        val = nll_sim(cand, x)
+        if val < best_nll:
+            best_nll = val
+            best_hat = cand
+
+    return best_hat
+
+
+def run_mc_simulation(n_reps: int = 10000, seed: int = 42):
+    rng = np.random.default_rng(seed)
+    sample_sizes = [50, 100, 200]
+    param_sets = [
+        (1.5, 1.2, 1.0),
+        (2.5, 0.8, 1.5),
+        (3.5, 0.4, 1.0),
+    ]
+
+    initial_guesses = [
+        np.array([1.0, 1.0, 1.0], dtype=np.float64),
+        np.array([2.5, 0.5, 1.2], dtype=np.float64),
+        np.array([0.8, 2.0, 0.7], dtype=np.float64),
+    ]
+    # Upper bound prevents small-sample ridge explosions from skewing MSE
+    bounds = [(1e-5, 100.0), (1e-5, 100.0), (1e-5, 100.0)]
+
+    header = (
+        f"{'n':<5} | {'True (alpha, beta, s)':<18} | "
+        f"{'Bias(alpha) [MSE]':<19} | {'Bias(beta) [MSE]':<19} | {'Bias(s) [MSE]':<19}"
+    )
+    print(header)
+    print("-" * len(header))
+
+    t0 = time.perf_counter()
+    for n in sample_sizes:
+        for true_params in param_sets:
+            true_arr = np.array(true_params, dtype=np.float64)
+            estimates = np.empty((n_reps, 3), dtype=np.float64)
+
+            for i in range(n_reps):
+                x = ub3_exp_rvs(n, *true_params, rng)
+                estimates[i] = fit_ub3_mle(x, initial_guesses, bounds)
+
+            errors = estimates - true_arr
+            bias = np.mean(errors, axis=0)
+            mse = np.mean(errors**2, axis=0)
+
+            print(
+                f"{n:<5} | {str(true_params):<18} | "
+                f"{bias[0]:>7.4f} [{mse[0]:.4f}] | "
+                f"{bias[1]:>7.4f} [{mse[1]:.4f}] | "
+                f"{bias[2]:>7.4f} [{mse[2]:.4f}]"
+            )
+
+    elapsed = time.perf_counter() - t0
+    print("-" * len(header))
+    print(f"Completed {n_reps} replications per setting in {elapsed:.2f}s")
+
+
+if __name__ == "__main__":
+    run_mc_simulation(3000, seed=42)

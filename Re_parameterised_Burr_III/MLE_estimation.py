@@ -22,7 +22,7 @@ def simulate_input_from_quant_func(
 
 def nll_sim(params: np.ndarray, x: np.ndarray) -> float:
     alpha, beta, s = params
-    if alpha < 1e-6 or beta < 1e-6 or s < 1e-6:
+    if not np.all(np.isfinite(params)) or alpha < 1e-6 or beta < 1e-6 or s < 1e-6:
         return np.inf
 
     n = len(x)
@@ -40,7 +40,7 @@ def nll_sim(params: np.ndarray, x: np.ndarray) -> float:
 
 def score_equations(params: np.ndarray, x: np.ndarray) -> np.ndarray:
     alpha, beta, s = params
-    if alpha < 1e-6 or beta < 1e-6 or s < 1e-6:
+    if not np.all(np.isfinite(params)) or alpha < 1e-6 or beta < 1e-6 or s < 1e-6:
         return np.array([np.inf, np.inf, np.inf])
 
     n = len(x)
