@@ -2,6 +2,8 @@
 alpha(>0): Shape parameter
 beta(>0): Shape parameter
 s(>0): location parameter
+
+Check MLE performance on simulated data points
 """
 
 import numpy as np
