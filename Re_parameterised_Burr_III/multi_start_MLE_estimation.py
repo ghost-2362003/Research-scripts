@@ -1,7 +1,10 @@
+"""
+Do MLE estimation for finding param estimates for real-world data
+"""
+
 from MLE_estimation import nll_sim, score_equations, evaluate_fit
 import numpy as np
 from scipy import optimize
-from shape_simulation import ub_3_pdf
 
 
 def fit_mle_multistart(x: np.ndarray, starts: list[np.ndarray]) -> np.ndarray:

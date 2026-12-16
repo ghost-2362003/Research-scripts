@@ -1,3 +1,7 @@
+"""
+Script for estimating parameters using MLE
+"""
+
 import sys
 from pathlib import Path
 

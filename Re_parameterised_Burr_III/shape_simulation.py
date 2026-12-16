@@ -1,3 +1,7 @@
+"""
+Simulate the shape of various quantities
+"""
+
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -73,7 +77,7 @@ def ub3_exp_rvs(
 def main():
     data = np.linspace(0.001, 0.999, 1000)
     param_sets = [
-        (598.831, 0.0016, 0.5693, "alpha=9.3051, beta=0.0868, s=1.1564"),
+        (9.3051, 0.0868, 1.1564, "alpha=9.3051, beta=0.0868, s=1.1564"),
         (3.7, 0.37, 1.06, "alpha=3.7, beta=0.37, s=1.06"),
         (3.7, 1.3, 1.06, "alpha=3.7, beta=0.37, s=1.06"),
         (0.3, 5.0, 1.4, "alpha=1, beta=2, s=1"),

@@ -1,6 +1,8 @@
 """
 NETUB-3 is the one with 3 parameters (alpha, beta, s)
 _mg_ub3 is the one from modi gill's paper with 2 parameters (alpha, beta)
+
+Compare the performance of MGUB-3 and NETTUB-3 distributions
 """
 
 from MLE_estimation import nll_sim

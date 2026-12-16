@@ -1,3 +1,7 @@
+"""
+Compare the performance of Beta, Kumaraswamy, NETUB-3 distributions
+"""
+
 import numpy as np
 from scipy import optimize, special, stats
 from MLE_estimation import nll_sim, score_equations
