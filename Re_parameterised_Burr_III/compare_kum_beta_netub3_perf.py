@@ -131,7 +131,8 @@ def print_model_row(
 
 
 def main() -> None:
-    x_raw = np.loadtxt("datasets/Water_Capacity_scaled.csv", skiprows=1)
+    dataset = "datasets/Finance_data.csv"  # <----- MODIFY THE DATASET NAME HERE
+    x_raw = np.loadtxt(dataset, skiprows=1)
     x = np.asarray(x_raw, dtype=np.float64)
     x = x[np.isfinite(x)]
     x = x[(x > 0.0) & (x < 1.0)]
