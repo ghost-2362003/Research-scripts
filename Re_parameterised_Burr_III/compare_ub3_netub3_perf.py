@@ -102,58 +102,6 @@ def main() -> None:
     x = x[np.isfinite(x)]
     x = x[(x > 0.0) & (x < 1.0)]
 
-    """x = np.array(  ## susquehanna river dataset (Modi Gill paper)
-        [
-            0.654,
-            0.613,
-            0.315,
-            0.449,
-            0.297,
-            0.402,
-            0.379,
-            0.423,
-            0.379,
-            0.324,
-            0.269,
-            0.740,
-            0.418,
-            0.412,
-            0.494,
-            0.416,
-            0.338,
-            0.392,
-            0.484,
-            0.265,
-        ],
-        dtype=np.float64,
-    )"""
-
-    """x = np.array(  # bury[3] dataset (Modi Gill's paper)
-        [
-            0.461,
-            0.432,
-            0.237,
-            0.113,
-            0.526,
-            0.278,
-            0.275,
-            0.309,
-            0.670,
-            0.428,
-            0.556,
-            0.402,
-            0.472,
-            0.226,
-            0.632,
-            0.533,
-            0.309,
-            0.417,
-            0.495,
-            0.241,
-        ],
-        dtype=np.float64,
-    )"""
-
     starts_3p = [
         np.array([1.0, 1.0, 1.0]),
         np.array([2.0, 0.5, 1.0]),
@@ -163,9 +111,9 @@ def main() -> None:
     ub3_hat = fit_mle_multistart(x, starts_3p)
     ub3_ll = -nll_sim(ub3_hat, x)
 
-    mg_hat, mg_ll, mg_snorm, mg_cdf = fit_mg_ub3_mle(x)
+    mg_hat, mg_ll, _, mg_cdf = fit_mg_ub3_mle(x)
 
-    print(f"Sample size n = {len(x)} (Modi-Gill score norm = {mg_snorm:.4e})")
+    print(f"Sample size n = {len(x)}")
     print_model_row(
         "UB-III (3p, exp)", ub3_hat, 3, ub3_ll, lambda vals: ub_3_cdf(vals, *ub3_hat), x
     )

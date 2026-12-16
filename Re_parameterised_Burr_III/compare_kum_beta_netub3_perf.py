@@ -131,62 +131,14 @@ def print_model_row(
 
 
 def main() -> None:
-    dataset = "datasets/Finance_data.csv"  # <----- MODIFY THE DATASET NAME HERE
+    dataset = (
+        "datasets/Susquehanna_river_data.csv"  # <----- MODIFY THE DATASET NAME HERE
+    )
     x_raw = np.loadtxt(dataset, skiprows=1)
     x = np.asarray(x_raw, dtype=np.float64)
     x = x[np.isfinite(x)]
     x = x[(x > 0.0) & (x < 1.0)]
-    """ x = np.array(               ## susquehanna river data (Modi Gill paper)
-        [
-            0.654,
-            0.613,
-            0.315,
-            0.449,
-            0.297,
-            0.402,
-            0.379,
-            0.423,
-            0.379,
-            0.324,
-            0.269,
-            0.740,
-            0.418,
-            0.412,
-            0.494,
-            0.416,
-            0.338,
-            0.392,
-            0.484,
-            0.265,
-        ],
-        dtype=np.float64,
-    )"""
 
-    """x = np.array(  # bury[3] dataset (Modi Gill's paper)
-        [
-            0.461,
-            0.432,
-            0.237,
-            0.113,
-            0.526,
-            0.278,
-            0.275,
-            0.309,
-            0.670,
-            0.428,
-            0.556,
-            0.402,
-            0.472,
-            0.226,
-            0.632,
-            0.533,
-            0.309,
-            0.417,
-            0.495,
-            0.241,
-        ],
-        dtype=np.float64,
-    )"""
     if len(x) == 0:
         raise ValueError("No valid data points in (0, 1).")
 
