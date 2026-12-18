@@ -6,9 +6,16 @@ s(>0): location parameter
 Check MLE performance on simulated data points
 """
 
+import sys
+from pathlib import Path
+
+# Add the parent folder (the one containing 'Re_parameterised_Burr_III') to Python's path
+root_dir = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(root_dir))
+
 import numpy as np
 from scipy import optimize, stats
-from shape_simulation import ub_3_cdf
+from Re_parameterised_Burr_III.shape_sim.pdf_cdf_shape import ub_3_cdf
 
 
 def simulate_input_from_quant_func(
