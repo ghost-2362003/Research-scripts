@@ -1,5 +1,5 @@
 """
-Simulate the shape of various quantities
+Simulate the shape of Density and Distribution function
 """
 
 import numpy as np
@@ -80,7 +80,7 @@ def main():
         (9.3051, 0.0868, 1.1564, "alpha=9.3051, beta=0.0868, s=1.1564"),
         (3.7, 0.37, 1.06, "alpha=3.7, beta=0.37, s=1.06"),
         (3.7, 1.3, 1.06, "alpha=3.7, beta=0.37, s=1.06"),
-        (0.3, 5.0, 1.4, "alpha=1, beta=2, s=1"),
+        (0.3, 5.0, 1.4, "alpha=0.3, beta=5, s=1.4"),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(15, 5))
