@@ -5,12 +5,19 @@ _mg_ub3 is the one from modi gill's paper with 2 parameters (alpha, beta)
 Compare the performance of MGUB-3 and NETTUB-3 distributions
 """
 
+import sys
+from pathlib import Path
+
+# Add the parent folder (the one containing 'Re_parameterised_Burr_III') to Python's path
+root_dir = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(root_dir))
+
 from MLE_estimation import nll_sim
 from multi_start_MLE_estimation import fit_mle_multistart
 from compare_kum_beta_netub3_perf import print_model_row
 import numpy as np
-from scipy import optimize, stats
-from shape_simulation import ub_3_cdf
+from scipy import optimize
+from Re_parameterised_Burr_III.shape_sim.pdf_cdf_shape import ub_3_cdf
 
 
 def _mg_ub3_nll(

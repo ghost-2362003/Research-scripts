@@ -4,9 +4,9 @@ Compare the performance of Beta, Kumaraswamy, NETUB-3 distributions
 
 import numpy as np
 from scipy import optimize, special, stats
-from MLE_estimation import nll_sim, score_equations
+from MLE_estimation import nll_sim
 from multi_start_MLE_estimation import fit_mle_multistart
-from shape_simulation import ub_3_cdf
+from Re_parameterised_Burr_III.shape_sim.pdf_cdf_shape import ub_3_cdf
 
 
 def _beta_nll(
