@@ -136,7 +136,7 @@ def print_model_row(
 
 def main() -> None:
     dataset = (
-        "datasets/Susquehanna_river_data.csv"  # <----- MODIFY THE DATASET NAME HERE
+        "datasets/rainfall_dataset_scaled.csv"  # <----- MODIFY THE DATASET NAME HERE
     )
     x_raw = np.loadtxt(dataset, skiprows=1)
     x = np.asarray(x_raw, dtype=np.float64)

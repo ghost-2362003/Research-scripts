@@ -105,7 +105,9 @@ def fit_mg_ub3_mle(x: np.ndarray) -> tuple[np.ndarray, float, float, callable]:
 
 def main() -> None:
     # Water Capacity scaled dataset
-    dataset = "datasets/Finance_data.csv"  # <----- MODIFY THE DATASET NAME HERE
+    dataset = (
+        "datasets/rainfall_dataset_scaled.csv"  # <----- MODIFY THE DATASET NAME HERE
+    )
     x_raw = np.loadtxt(dataset, skiprows=1)
     x = np.asarray(x_raw, dtype=np.float64)
     x = x[np.isfinite(x)]
