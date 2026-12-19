@@ -66,7 +66,7 @@ def fit_ub3_mle(
 
 def run_mc_variance_se(n_reps: int = 1000, seed: int = 42) -> None:
     rng = np.random.default_rng(seed)
-    sample_sizes = [50, 100, 200]
+    sample_sizes = [12, 25, 50, 100, 200]
     param_sets = [
         (1.5, 1.2, 1.0),
         (2.5, 0.8, 1.5),
@@ -83,9 +83,9 @@ def run_mc_variance_se(n_reps: int = 1000, seed: int = 42) -> None:
     header = (
         f"{'n':<5} | "
         f"{'True (alpha, beta, s)':<22} | "
-        f"{'Var(alpha) [SE]':<21} | "
-        f"{'Var(beta) [SE]':<21} | "
-        f"{'Var(s) [SE]':<21}"
+        f"{'alpha [SE]':<14} | "
+        f"{'beta [SE]':<18} | "
+        f"{'s [SE]':<15}"
     )
     print(header, flush=True)
     print("-" * len(header), flush=True)
@@ -99,18 +99,20 @@ def run_mc_variance_se(n_reps: int = 1000, seed: int = 42) -> None:
                 x = ub3_exp_rvs(n, *true_params, rng)
                 estimates[i] = fit_ub3_mle(x, initial_guesses, bounds)
 
-            # Sample variance (ddof=1) and Standard Error across Monte Carlo replications
+            # Sample Standard Error across Monte Carlo replications
             variance = np.var(estimates, axis=0, ddof=1)
             se = np.sqrt(variance)
+            est_alpha, est_beta, est_s = estimates.mean(axis=0)
 
             print(
                 f"{n:<5} | {str(true_params):<18} | "
-                f"{variance[0]:>8.4f} [{se[0]:.4f}] | "
-                f"{variance[1]:>8.4f} [{se[1]:.4f}] | "
-                f"{variance[2]:>8.4f} [{se[2]:.4f}]",
+                f"{est_alpha:>8.4f} [{se[0]:.4f}] | "
+                f"{est_beta:>8.4f} [{se[1]:.4f}] | "
+                f"{est_s:>8.4f} [{se[2]:.4f}]",
                 flush=True,
             )
 
+        print("\n")
     elapsed = time.perf_counter() - t0
     print("-" * len(header), flush=True)
     print(
@@ -120,4 +122,4 @@ def run_mc_variance_se(n_reps: int = 1000, seed: int = 42) -> None:
 
 
 if __name__ == "__main__":
-    run_mc_variance_se()
+    run_mc_variance_se(n_reps=3000)
