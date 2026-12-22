@@ -135,7 +135,9 @@ def print_model_row(
 
 
 def main() -> None:
-    dataset = "datasets/glass_fibre_strength_scaled.csv"  # <----- MODIFY THE DATASET NAME HERE
+    dataset = (
+        "datasets/letter_frequency_scaled.csv"  # <----- MODIFY THE DATASET NAME HERE
+    )
     x_raw = np.loadtxt(dataset, skiprows=1)
     x = np.asarray(x_raw, dtype=np.float64)
     x = x[np.isfinite(x)]
