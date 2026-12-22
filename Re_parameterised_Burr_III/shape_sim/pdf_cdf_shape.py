@@ -77,10 +77,10 @@ def ub3_exp_rvs(
 def main():
     data = np.linspace(0.001, 0.999, 1000)
     param_sets = [
-        (9.3051, 0.0868, 1.1564, "alpha=9.3051, beta=0.0868, s=1.1564"),
-        (3.7, 0.37, 1.06, "alpha=3.7, beta=0.37, s=1.06"),
-        (3.7, 1.3, 1.06, "alpha=3.7, beta=0.37, s=1.06"),
-        (0.3, 5.0, 1.4, "alpha=0.3, beta=5, s=1.4"),
+        (9.3051, 0.0868, 1.1564, r"$\alpha=9.3051$, $\beta=0.0868$, $s=1.1564$"),
+        (3.7, 0.37, 1.06, r"$\alpha=3.7$, $\beta=0.37$, s=1.06"),
+        (3.7, 1.3, 1.06, r"$\alpha=3.7$, $\beta=0.37$, s=1.06"),
+        (0.3, 5.0, 1.4, r"$\alpha=0.3$, $\beta=5$, s=1.4"),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(15, 5))
@@ -89,10 +89,10 @@ def main():
         axes[0].plot(data, ub_3_pdf(data, alpha, beta, s), label=label)
         axes[1].plot(data, ub_3_cdf(data, alpha, beta, s), label=label)
 
-    sample = ub3_exp_rvs(20_000, *param_sets[0][:3], np.random.default_rng(42))
+    """sample = ub3_exp_rvs(20_000, *param_sets[0][:3], np.random.default_rng(42))
     axes[0].hist(
         sample, bins=50, density=True, alpha=0.25, color="gray", label="MC sample (1st)"
-    )
+    )"""
 
     axes[0].set_title("PDF f(x)")
     axes[0].set_xlabel("x")
